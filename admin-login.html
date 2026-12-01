@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="pupilos-raiz" content="./">
+<meta name="theme-color" content="#08090c">
+<meta name="robots" content="noindex">
+<title>Acceso del equipo · Pupilos Barber</title>
+<link rel="icon" href="pwa/icon-192.png">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="pole"></div>
+<header class="top"><div class="w"><a class="logo" href="index.html">PUPILOS <i>BARBER</i></a><a class="btn o" href="index.html">Ver la web</a></div></header>
+<main><section><div class="w"><div class="box">
+<p class="eye">Panel</p>
+<h1>Acceso del equipo</h1>
+<p class="mu">Solo el barbero inicia sesión. Los clientes reservan sin cuenta.</p>
+<form data-login novalidate>
+<label class="campo">Correo<input name="email" type="email" autocomplete="username" required></label>
+<label class="campo">Contraseña<input name="password" type="password" autocomplete="current-password" required></label>
+<p><button type="button" class="btn o sm" data-ver-clave aria-pressed="false">Mostrar</button></p>
+<p class="form-error" data-login-error role="alert" hidden></p>
+<div class="row"><button class="btn" type="submit" data-login-submit>Entrar</button></div>
+</form>
+</div></div></section></main>
+<div class="pole"></div>
+<script src="js/vendor/supabase.js"></script>
+<script type="module" src="js/login.js"></script>
+</body>
+</html>
