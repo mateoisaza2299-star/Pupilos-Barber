@@ -3,7 +3,7 @@
 Cliente: Pupilos Barber (Cra 6 #23-70, Zuame, Funza; barbero Miguel). Agencia: Optionext.
 
 ## Estado
-Repo iniciado desde una vista previa estática (`index.html`, `pwa/`). Aún sin Supabase, sin panel.
+Sitio estático con reservas, consulta por token, cancelación y panel del barbero (`admin.html`). Supabase se usa solo con la clave publishable de `js/config.js` y las RPC de `sql/`. Si las tablas ya existen pero la web no lee el catálogo, ejecutar `sql/04-permisos-tablas.sql` (faltaban los GRANT; las policies solas devuelven 42501).
 
 ## Reglas de negocio
 - Solo el barbero inicia sesión (visitas y reservas del día).

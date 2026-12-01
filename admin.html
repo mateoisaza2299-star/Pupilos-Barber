@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="pupilos-raiz" content="./">
+<meta name="theme-color" content="#08090c">
+<meta name="robots" content="noindex">
+<title>Panel — Pupilos Barber</title>
+<link rel="icon" href="pwa/icon-192.png">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="pole"></div>
+<header class="top no-print"><div class="w"><a class="logo" href="index.html">PANEL <i>PUPILOS</i></a>
+<div class="row" style="margin:0;align-items:center"><span data-nombre class="mu"></span><a class="btn o sm" href="index.html">Ver la web</a><button type="button" class="btn o sm" data-salir>Salir</button></div>
+</div></header>
+<main><div class="w">
+<p data-cargando class="mu">Cargando el panel…</p>
+<p class="form-error" data-pa-error role="alert" hidden></p>
+<button type="button" class="llegada" data-llegada hidden>Llegó una reserva nueva</button>
+<p class="toast" data-toast hidden></p>
+<div data-app hidden>
+<div class="tabs no-print" data-nav></div>
+
+<section data-panel="agenda">
+<div class="row no-print">
+<label class="campo">Fecha<input type="date" data-agenda-fecha></label>
+<button type="button" class="btn o sm" data-agenda-modo="dia" aria-pressed="true">Día</button>
+<button type="button" class="btn o sm" data-agenda-modo="semana" aria-pressed="false">Semana</button>
+<button type="button" class="btn o sm" data-imprimir>Imprimir</button>
+<button type="button" class="btn sm" data-nueva>Nueva cita</button>
+</div>
+<div data-agenda></div>
+</section>
+
+<section data-panel="reservas" hidden>
+<div class="filtros no-print">
+<label class="campo">Buscar<input type="search" data-buscar placeholder="Nombre, celular o número"></label>
+<label class="campo">Desde<input type="date" data-filtro-desde></label>
+<label class="campo">Hasta<input type="date" data-filtro-hasta></label>
+<label class="campo">Estado<select data-filtro-estado></select></label>
+<label class="campo">Servicio<select data-filtro-servicio></select></label>
+</div>
+<p class="no-print"><button type="button" class="btn o sm" data-csv>Exportar CSV</button></p>
+<div data-reservas-lista></div>
+</section>
+
+<section data-panel="horario" hidden>
+<h2>Horario del local</h2>
+<p class="mu">Cupos a la misma hora. Con 1, una sola cita ocupa el bloque.</p>
+<div class="row">
+<button type="button" class="btn o" data-cap-menos aria-label="Menos cupos">−</button>
+<b data-cap-valor>1</b>
+<button type="button" class="btn o" data-cap-mas aria-label="Más cupos">+</button>
+</div>
+<div data-horario-dias></div>
+<p><button type="button" class="btn" data-horario-guardar>Guardar horario</button></p>
+</section>
+
+<section data-panel="servicios" hidden>
+<div class="row"><h2>Servicios</h2><button type="button" class="btn" data-servicio-nuevo>Nuevo servicio</button></div>
+<div data-servicios></div>
+</section>
+
+<section data-panel="resumen" hidden>
+<h2>Resumen</h2>
+<div class="row">
+<button type="button" class="btn o sm" data-periodo="hoy" aria-pressed="false">Hoy</button>
+<button type="button" class="btn o sm" data-periodo="7" aria-pressed="true">7 días</button>
+<button type="button" class="btn o sm" data-periodo="30" aria-pressed="false">30 días</button>
+<button type="button" class="btn o sm" data-periodo="rango" aria-pressed="false">Rango</button>
+</div>
+<div class="row" data-rango hidden>
+<label class="campo">Desde<input type="date" data-desde></label>
+<label class="campo">Hasta<input type="date" data-hasta></label>
+</div>
+<div class="kp" data-resumen-tarjetas></div>
+<div data-resumen-graficos></div>
+</section>
+
+<section data-panel="ajustes" hidden>
+<h2>Ajustes</h2>
+<form data-ajustes>
+<p>Reservas en línea</p>
+<div class="segmento" data-ajuste="reservas_activas" role="radiogroup" aria-label="Reservas en línea">
+<button type="button" role="radio" data-valor="1">Activas</button>
+<button type="button" role="radio" data-valor="0">Pausadas</button>
+</div>
+<p data-ajuste-estado class="mu"></p>
+<label class="campo">Paso entre horas<select data-ajuste="paso_min"></select></label>
+<label class="campo">Anticipación mínima<select data-ajuste="anticipacion_min"></select></label>
+<label class="campo">Días máximos hacia adelante<select data-ajuste="dias_max"></select></label>
+<label class="campo">Plazo para cancelar<select data-ajuste="cancelar_min"></select></label>
+<label class="campo">Versión de la política<input data-ajuste="politica_version" maxlength="20"></label>
+<p class="mu" data-ajustes-aviso hidden>Hay cambios sin guardar.</p>
+<p class="form-error" data-ajustes-error hidden></p>
+<p class="ok" data-ajustes-ok hidden></p>
+<div class="row">
+<button type="button" class="btn" data-ajustes-guardar disabled>Guardar ajustes</button>
+<button type="button" class="btn o" data-ajustes-descartar>Descartar</button>
+</div>
+</form>
+</section>
+</div>
+</div></main>
+<div class="pole no-print"></div>
+
+<div class="modal" data-nueva-modal hidden>
+<div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="nueva-titulo">
+<h2 id="nueva-titulo">Nueva cita</h2>
+<p class="mu">Queda registrada con origen panel.</p>
+<form data-nueva-form>
+<label class="campo">Servicio<select name="servicio" required></select></label>
+<label class="campo">Fecha<input name="fecha" type="date" required></label>
+<label class="campo">Hora<select name="hora" required></select></label>
+<label class="campo">Nombre<input name="nombre" maxlength="80" required></label>
+<label class="campo">Celular<input name="celular" inputmode="numeric" maxlength="13" placeholder="3001234567" required></label>
+<label class="campo">Notas<textarea name="notas" maxlength="200" rows="2"></textarea></label>
+<label class="campo"><input name="autoriza" type="checkbox" checked> El cliente autorizó el tratamiento de sus datos.</label>
+<p class="form-error" data-nueva-error hidden></p>
+<div class="row"><button class="btn" type="submit">Crear cita</button><button class="btn o" type="button" data-nueva-cerrar>Cerrar</button></div>
+</form>
+</div></div>
+
+<div class="modal" data-cita-modal hidden>
+<div class="modal-card" role="dialog" aria-modal="true" aria-label="Detalle de la cita">
+<div data-cita-cuerpo></div>
+<p><button type="button" class="btn o" data-cita-cerrar>Cerrar</button></p>
+</div></div>
+
+<div class="modal" data-servicio-modal hidden>
+<div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="srv-titulo">
+<h2 id="srv-titulo" data-servicio-titulo>Servicio</h2>
+<form data-servicio-form>
+<input type="hidden" name="id">
+<label class="campo">Categoría<input name="categoria" maxlength="40" value="Cortes" required></label>
+<label class="campo">Nombre<input name="nombre" maxlength="80" required></label>
+<label class="campo">Descripción<textarea name="descripcion" maxlength="200" rows="3"></textarea></label>
+<label class="campo">Precio (COP, vacío si está por confirmar)<input name="precio" inputmode="numeric" min="0"></label>
+<label class="campo">Duración (minutos)<input name="duracion_min" type="number" min="10" max="240" value="30" required></label>
+<label class="campo">Foto (https)<input name="foto" type="url" placeholder="https://"></label>
+<div data-servicio-previa></div>
+<p class="form-error" data-servicio-error hidden></p>
+<div class="row">
+<button class="btn" type="submit">Guardar</button>
+<button class="btn o" type="button" data-servicio-cancelar>Cerrar</button>
+<button class="btn peligro" type="button" data-servicio-eliminar hidden>Eliminar</button>
+</div>
+</form>
+</div></div>
+
+<div class="modal" data-confirmar hidden>
+<div class="modal-card" role="dialog" aria-modal="true">
+<p data-confirmar-texto></p>
+<div class="row"><button type="button" class="btn" data-confirmar-si>Sí</button><button type="button" class="btn o" data-confirmar-no>No</button></div>
+</div></div>
+
+<script src="js/vendor/supabase.js"></script>
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>
