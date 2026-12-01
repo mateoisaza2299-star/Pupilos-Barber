@@ -303,3 +303,14 @@ grant execute on function public.reagendar_reserva(uuid, date, time) to anon, au
 grant execute on function public.registrar_evento(text, text) to anon, authenticated;
 grant execute on function public.es_admin() to authenticated;
 grant execute on function public.panel_resumen(date, date) to authenticated;
+
+-- Las policies no alcanzan: sin GRANT el rol anon/authenticated recibe 42501
+-- (permission denied) aunque la fila cumpla la policy. Privilegios mínimos;
+-- la policy sigue decidiendo qué filas se ven.
+grant select on public.config, public.sedes, public.servicios, public.horario_local to anon, authenticated;
+grant update on public.config to authenticated;
+grant insert, update, delete on public.servicios to authenticated;
+grant insert, update, delete on public.horario_local to authenticated;
+grant insert, update, delete on public.sedes to authenticated;
+grant select, update on public.reservas to authenticated;
+grant select on public.admins to authenticated;
