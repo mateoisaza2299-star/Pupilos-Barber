@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="pupilos-raiz" content="../">
+<meta name="theme-color" content="#08090c">
+<meta name="robots" content="noindex">
+<title>Tu cita · Pupilos Barber</title>
+<link rel="icon" href="../pwa/icon-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body data-pagina="cancelar">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="pole"></div>
+<header class="top"><div class="w"><a class="logo" href="../index.html#inicio">PUPILOS <i>BARBER</i></a>
+<nav aria-label="Principal"><a href="../index.html#servicios">Servicios</a><a href="../index.html#visita">Visita</a></nav>
+<a class="btn solo-desk" href="../index.html#reserva">Reserva tu cita</a></div></header>
+<main id="contenido">
+<section><div class="w"><div class="box" style="margin-top:0">
+<p class="eye">Tu cita</p>
+<h1 data-cancelar-titulo>Estado de la cita</h1>
+<p data-cancelar-estado-nombre class="cita-estado"></p>
+<p data-cancelar-servicio></p>
+<p data-cancelar-cuando></p>
+<p data-cancelar-extra class="mu"></p>
+<p data-cancelar-estado role="alert"></p>
+<div class="row">
+<button type="button" class="btn peligro" data-cancelar-abrir hidden>Cancelar cita</button>
+<button type="button" class="btn o" data-cancelar-cambiar hidden>Cambiar fecha u hora</button>
+<a class="btn bl" data-cancelar-otra href="../index.html#reserva" hidden>Reservar otra</a>
+</div>
+<div data-cancelar-confirma hidden>
+<p>¿Cancelar esta cita? El horario vuelve a quedar libre.</p>
+<div class="row">
+<button type="button" class="btn" data-cancelar-si>Sí, cancelar</button>
+<button type="button" class="btn o" data-cancelar-no>No</button>
+</div>
+</div>
+<div data-cancelar-reagendar hidden></div>
+</div></div></section>
+</main>
+<footer><div class="w"><p><a href="../politica-de-datos.html">Política de datos</a> · Cra. 6 #23-70, Zuame, Funza</p></div></footer>
+<div class="pole"></div>
+<div class="mob"><a class="btn" href="../index.html#reserva">Reservar</a><a class="btn bl" href="../index.html#servicios">Servicios</a><a class="btn o" href="../index.html">Inicio</a></div>
+<script src="../js/vendor/supabase.js"></script>
+<script type="module" src="../js/sitio.js"></script>
+<script type="module" src="../js/cancelar.js"></script>
+</body>
+</html>
